@@ -13,6 +13,17 @@ function App() {
     
   };
 
+  const addTodo = () => {
+   formHandle();
+  }
+
+
+  const deleteHandle = (index) => {
+   const newTodos = [...todos];
+    newTodos.splice(index, 1);
+    setTodo(newTodos);
+  }
+
   return (
     <div
       className={`${darkMode ? "dark" : ""} bg-white text-black dark:bg-black dark:text-white w-screen h-screen`}
@@ -37,19 +48,21 @@ function App() {
           <div className="flex items-center justify-center gap-8 ">
             <input
               type="text"
-              className="py-2 rounded-xl border-2 border-blue-500 focus:border-blue-700 w-2xs"
+              className="py-2 rounded-xl border-2 border-blue-500 focus:border-blue-700 w-2xs w-max-8 h-12"
             />
-            <button className="py-2 rounded-xl bg-blue-500 w-20 text-white font-extrabold">
+            <button className="py-2 rounded-xl bg-blue-500 w-20 h-12 text-white font-extrabold"onClick={addTodo}>
               Add
             </button>
           </div>
           <div>
             {todos.map((item, index) => {
               return (
-                <div className=" flex justify-between font-extrabold py-2 mt-3 mr-10 ml-10">
-                  <span className="ml-1">{index + 1}</span> - {item}
-                  <button className="py-2 rounded-xl bg-red-500 w-20 text-white ml-6">Delete</button>
-                  <button className="py-2 rounded-xl bg-amber-500 w-20 text-white ml-4">Delete</button>
+                <div className="flex justify-between relative mt-4 py-2 gap-4">
+                    <div className="w-40">
+                      {index + 1} - {item}
+                    </div> 
+                  <button className=" rounded-xl bg-red-500 min-w-20 h-12 text-white " onClick={()=>(deleteHandle(index))}>Delete</button>
+                  <button className=" rounded-xl bg-amber-500 min-w-20 h-12 text-white" onClick={()=>(editHandle(index))}>Edit</button>
                 </div>
               );
             })}
